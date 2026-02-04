@@ -1,6 +1,11 @@
 import express from "express";
+import dotenv from "dotenv"
+import { connectDB } from "./config/db.js";
+dotenv.config();
+
 const app = express();
-let PORT = 8000;
+const PORT = process.env.PORT;
+connectDB();
 
 app.get('/api/msg', (req, res) => {
     res.json({
@@ -9,5 +14,5 @@ app.get('/api/msg', (req, res) => {
 })
 
 app.listen(PORT, () => {
-    console.log("Running sir!");
+    console.log("Server running on port ",PORT);
 })
